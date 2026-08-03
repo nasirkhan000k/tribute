@@ -2,8 +2,7 @@
 
 @section('content')
 
-    <main class="hero"
-        style="background-image: url('{{ asset('images/Hoarding.webp') }}'); background-size: cover; background-position: center;">
+    <main class="hero">
         <section class="hero-section">
             <div class="hero-left">
                 <div class="title-box">
@@ -86,26 +85,6 @@
                       </div>
                   </div>
               </div>
-
-              <div class="share-row">
-                  <p>अपनी श्रद्धांजलि साझा करें</p>
-
-                  <div class="socials">
-                      <a href="#"><img src="{{ asset('images/whatsapp.webp') }}" width="20"></a>
-                      <a href="#"><img src="{{ asset('images/facebook.webp') }}" width="20"></a>
-                      <a href="#"><img src="{{ asset('images/twitter.webp') }}" width="20"></a>
-                      <a href="#"><img src="{{ asset('images/link.webp') }}" width="20"></a>
-                  </div>
-
-                  <button class="certificate-btn" id="certificateLink">
-                      <img src="{{ asset('images/deep.webp') }}" width="32">
-                      e-Certificate डाउनलोड करें
-                  </button>
-                  <a id="certificateLink" class="certificate-btn">
-                    e-Certificate डाउनलोड करें
-                  </a>
-
-              </div>
             </div>
           </div>
           <div class="tribute-right-box">
@@ -142,6 +121,26 @@
           </div>
         </section>
         <section>
+            <div class="share-row">
+                <p>अपनी श्रद्धांजलि साझा करें</p>
+
+                <div class="socials">
+                    <a href="#"><img src="{{ asset('images/whatsapp.webp') }}" width="20"></a>
+                    <a href="#"><img src="{{ asset('images/facebook.webp') }}" width="20"></a>
+                    <a href="#"><img src="{{ asset('images/twitter.webp') }}" width="20"></a>
+                    <a href="#"><img src="{{ asset('images/link.webp') }}" width="20"></a>
+                </div>
+
+                <button class="certificate-btn" id="certificateLink">
+                    <img src="{{ asset('images/deep.webp') }}" width="32">
+                    e-Certificate डाउनलोड करें
+                </button>
+                <a id="certificateLink" class="certificate-btn">
+                    <img src="{{ asset('images/deep.webp') }}" width="32">
+                    e-Certificate डाउनलोड करें
+                </a>
+            </div>
+        </section>
           <div style="text-align:center; margin:30px 0;" id="nodisplay">
             <button type="button"
                     class="landing-btn"
