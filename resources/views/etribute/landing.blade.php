@@ -3,6 +3,9 @@
 @section('content')
 
     <main class="hero">
+        <Section class="hero-bg">
+            <img src="{{ asset('images/Hoarding.webp') }}" alt="Hero Background" />
+        </Section>
         <section class="hero-section">
             <div class="hero-left">
                 <div class="title-box">

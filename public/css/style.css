@@ -115,7 +115,9 @@ nav a:hover {
     background-position: center;
     background-size: cover;
 }
-
+.hero-bg{
+    display:none;
+}
 .hero-section {
     display: flex;
     align-items: flex-start;
@@ -891,116 +893,11 @@ footer {
    Responsive styles
 
    Desktop: default styles above
-   Tablet: 769px to 1100px
-   Mobile: 768px and below
+   Tablet and mobile: 1100px and below
 ========================= */
 
-/* Tablet */
-@media (min-width: 769px) and (max-width: 1100px) {
-    .navbar {
-        padding: 0 30px;
-    }
-
-    nav {
-        display: none;
-    }
-
-    .hero {
-        padding: 110px 30px 50px;
-    }
-
-    .hero-section {
-        gap: 30px;
-    }
-
-    .hero-left {
-        flex: 1;
-    }
-
-    .title-box {
-        margin-top: 35px;
-    }
-
-    .title-box h1 {
-        font-size: 44px;
-    }
-
-    .title-box p {
-        font-size: 24px;
-    }
-
-    .title-box h3 {
-        font-size: 20px;
-    }
-
-    .live-panel {
-        width: 320px;
-        flex-shrink: 0;
-    }
-
-    .thanks-section {
-        gap: 24px;
-    }
-
-    .tribute-left-box,
-    .tribute-right-box {
-        width: calc(50% - 12px);
-    }
-
-    .thanks-info {
-        grid-template-columns: 1fr;
-    }
-
-    .thanks-user {
-        padding-right: 0;
-        padding-bottom: 15px;
-        border-right: 0;
-        border-bottom: 1px solid #eadcc6;
-    }
-
-    .thanks-user:last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
-    }
-
-    .biography-wrapper,
-    .cm-wrapper {
-        gap: 30px;
-    }
-
-    .biography-image {
-        width: 40%;
-    }
-
-    .biography-content {
-        width: 60%;
-    }
-
-    .cm-image {
-        width: 35%;
-    }
-
-    .cm-content {
-        width: 65%;
-        padding: 25px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .location-info {
-        width: 45%;
-        padding: 25px;
-    }
-
-    .location-map {
-        width: 55%;
-    }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
+/* Tablet and mobile use the same design */
+@media (max-width: 1100px) {
     .navbar {
         height: auto;
         padding: 12px 15px;
@@ -1038,6 +935,16 @@ footer {
         margin-top: 0;
         padding: 35px 15px 45px;
         background-position: center top;
+        background-image: linear-gradient(rgba(251, 240, 216, 0.08), rgba(234, 215, 175, 0.08));
+    }
+
+    .hero-bg {
+        display: block;
+        margin-bottom: 25px;
+    }
+
+    .hero-bg img {
+        border-radius: 15px !important;
     }
 
     .hero-section,
@@ -1232,7 +1139,7 @@ footer {
     }
 }
 
-/* Small mobile adjustment inside the mobile breakpoint */
+/* Small mobile adjustments */
 @media (max-width: 480px) {
     .title-box h1 {
         font-size: 32px;
