@@ -3,9 +3,14 @@
 @section('content')
 
     <main class="hero">
-        <Section class="hero-bg">
-            <img src="{{ asset('images/Hoarding.webp') }}" alt="Hero Background" />
-        </Section>
+        <div id="animationOverlay" class="animation-overlay" style="display: none;">
+            <img id="animationGif"
+                src="{{ asset('images/GIF.gif') }}"
+                alt="Animation">
+        </div>
+        <div class="hero-bg">
+            <img src="{{ asset('images/tribute.png') }}" alt="Hero Background" />
+        </div>
         <section class="hero-section">
             <div class="hero-left">
                 <div class="title-box">
@@ -14,7 +19,7 @@
                     <h3>को विनम्र श्रद्धांजलि</h3>
                     <div class="line"></div>
                 </div>
-                <div class="count-card ">
+                <div class="count-card thankYouSection" style="display:none;">
                     <div class="icon">
                         <img src="{{ asset('images/deep.webp') }}" alt="Tribute" width="40" height="40" />
                     </div>
@@ -24,42 +29,40 @@
                     </div>
                 </div>
             </div>
-            <div class="">
-                <aside class="live-panel">
-                    <div class="panel-header">
-                        <span>श्रद्धांजलि अर्पित करने वाले</span>
-                        <b>LIVE ●</b>
-                    </div>
-                    <div id="liveTributes">
-                        @foreach($liveTributes as $tribute)
-                            <div class="person">
+            <aside class="live-panel thankYouSection" style="display:none;">
+                <div class="panel-header">
+                    <span>श्रद्धांजलि अर्पित करने वाले</span>
+                    <b>LIVE ●</b>
+                </div>
+                <div id="liveTributes">
+                    @foreach($liveTributes as $tribute)
+                        <div class="person">
 
-                                <span>{{ strtoupper(substr($tribute['name'],0,1)) }}</span>
+                            <span>{{ strtoupper(substr($tribute['name'],0,1)) }}</span>
 
-                                <div>
+                            <div>
 
-                                    <b>{{ $tribute['name'] }}</b>
+                                <b>{{ $tribute['name'] }}</b>
 
-                                    <p>
-                                        <img src="{{ asset('images/location.webp') }}" width="14">
-                                        {{ $tribute['location'] }}
-                                    </p>
-
-                                </div>
-
-                                <small>{{ $tribute['time'] }}</small>
+                                <p>
+                                    <img src="{{ asset('images/location.webp') }}" width="14">
+                                    {{ $tribute['location'] }}
+                                </p>
 
                             </div>
 
-                        @endforeach
+                            <small>{{ $tribute['time'] }}</small>
 
-                    </div>
-                </aside>
-            </div>
+                        </div>
+
+                    @endforeach
+
+                </div>
+            </aside>
         </section>
         <section class="thanks-section">
           <div class="tribute-left-box">
-            <div class="">
+            <div class="thankYouSection" style="display:none;">
               <div class="thanks-card">
                   <div class="thanks-header">
                       <img src="{{ asset('images/tick.webp') }}" alt="Thanks" width="40" height="40" />
@@ -91,7 +94,7 @@
             </div>
           </div>
           <div class="tribute-right-box">
-            <div class="stats ">
+            <div class="stats thankYouSection" style="display:none;">
                 <div class="stats-wrap">
                     <img src="{{ asset('images/deepak.webp') }}" alt="Tribute"/>
                     <div class="stats-info">
@@ -124,34 +127,65 @@
           </div>
         </section>
         <section>
-            <div class="share-row">
+            <div class="share-row thankYouSection" style="display:none;">
                 <p>अपनी श्रद्धांजलि साझा करें</p>
 
                 <div class="socials">
-                    <a href="#"><img src="{{ asset('images/whatsapp.webp') }}" width="20"></a>
-                    <a href="#"><img src="{{ asset('images/facebook.webp') }}" width="20"></a>
-                    <a href="#"><img src="{{ asset('images/twitter.webp') }}" width="20"></a>
-                    <a href="#"><img src="{{ asset('images/link.webp') }}" width="20"></a>
+                    <a id="whatsappShare" target="_blank">
+                        <img src="{{ asset('images/whatsapp.webp') }}" width="20">
+                    </a>
+                
+                    <a id="facebookShare" target="_blank">
+                        <img src="{{ asset('images/facebook.webp') }}" width="20">
+                    </a>
+                
+                    <a id="twitterShare" target="_blank">
+                        <img src="{{ asset('images/twitter.webp') }}" width="20">
+                    </a>
+                
+                    <a href="javascript:void(0)" id="copyLink">
+                        <img src="{{ asset('images/link.webp') }}" width="20">
+                    </a>
                 </div>
 
-                <button class="certificate-btn" id="certificateLink">
-                    <img src="{{ asset('images/deep.webp') }}" width="32">
-                    e-Certificate डाउनलोड करें
-                </button>
-                <a id="certificateLink" class="certificate-btn">
+                <!--<button class="certificate-btn" id="certificateLink">-->
+                <!--    <img src="{{ asset('images/deep.webp') }}" width="32">-->
+                <!--    e-Certificate डाउनलोड करें-->
+                <!--</button>-->
+                
+                <a id="certificateLink" class="certificate-btn" style="display:none">
                     <img src="{{ asset('images/deep.webp') }}" width="32">
                     e-Certificate डाउनलोड करें
                 </a>
             </div>
         </section>
-          <div style="text-align:center; margin:30px 0;" id="nodisplay">
-            <button type="button"
-                    class="landing-btn"
-                    data-bs-toggle="modal"
-                    data-bs-target="#exampleModal">
-                श्रद्धांजलि अर्पित करें
-            </button>
-        </div>
+        <section>
+            <div class="landing-btn-wrapper" id="nodisplay">
+                <button type="button"
+                        class="landing-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">
+                    श्रद्धांजलि अर्पित करें
+                </button>
+            </div>
         </section>
-    </main>    
+    </main>   
+    <script>
+        const overlay = document.getElementById("animationOverlay");
+        const gif = document.getElementById("animationGif");
+
+        function playAnimation() {
+            overlay.style.display = "flex";
+
+            // Restart the GIF
+            const src = gif.src;
+            gif.src = "";
+            gif.src = src;
+
+            // Hide after 5 seconds (adjust to your GIF duration)
+            setTimeout(() => {
+                overlay.style.display = "none";
+            }, 10000);
+        }
+    </script> 
 @endsection

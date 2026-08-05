@@ -58,7 +58,7 @@
                             रद्द करें
                         </button>
 
-                        <button type="submit"
+                        <button type="submit" onclick="playAnimation()"
                                 id="submitBtn"
                                 class="btn btn-primary">
                             श्रद्धांजलि अर्पित करें
